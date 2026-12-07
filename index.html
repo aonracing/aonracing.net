@@ -24,30 +24,11 @@
   <meta property="og:image" content="https://aonracing.net/assets/pista-1.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" as="image" href="assets/pista-1.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261207">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            racing: ['Montserrat', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              red: '#e10600',
-              green: '#00a859',
-              dark: '#09090b',
-              card: '#121216',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
     .logo-stripe {
       height: 5px;
@@ -324,9 +305,10 @@
 
   <!-- HERO CON VIDEO ON-BOARD -->
   <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-    <video id="hero-video" autoplay loop muted playsinline poster="assets/pista-1.webp" class="absolute inset-0 w-full h-full object-cover scale-105">
-      <source id="hero-video-webm" src="assets/hero-bg.webm" type="video/webm" />
-      <source id="hero-video-src" src="assets/hero-bg.mp4" type="video/mp4" />
+    <!-- Il video parte dopo il caricamento della pagina (startHeroVideo): prima si vede la foto -->
+    <video id="hero-video" loop muted playsinline preload="none" poster="assets/pista-1.webp" class="absolute inset-0 w-full h-full object-cover scale-105">
+      <source id="hero-video-webm" data-src="assets/hero-bg.webm" type="video/webm" />
+      <source id="hero-video-src" data-src="assets/hero-bg.mp4" type="video/mp4" />
     </video>
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-brand-dark/50"></div>
 
@@ -1068,13 +1050,20 @@
       document.getElementById('hero-subtitle').textContent = SITE_DATA.heroSubtitle;
 
       const video = document.getElementById('hero-video');
-      video.poster = SITE_DATA.heroPoster;
-      const webmSrc = document.getElementById('hero-video-webm');
-      if (webmSrc && SITE_DATA.heroVideo) {
-        webmSrc.src = SITE_DATA.heroVideo.replace(/\.mp4$/i, '.webm');
+      if (SITE_DATA.heroPoster) video.poster = SITE_DATA.heroPoster;
+      if (SITE_DATA.heroVideo) {
+        document.getElementById('hero-video-webm').dataset.src = SITE_DATA.heroVideo.replace(/\.mp4$/i, '.webm');
+        document.getElementById('hero-video-src').dataset.src = SITE_DATA.heroVideo;
       }
-      document.getElementById('hero-video-src').src = SITE_DATA.heroVideo;
-      video.load();
+      // Il video si scarica una volta sola, a pagina caricata; niente video con "riduci movimento" o risparmio dati
+      const startHeroVideo = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+        video.querySelectorAll('source').forEach(s => { s.src = s.dataset.src; });
+        video.load();
+        video.play().catch(() => {});
+      };
+      if (document.readyState === 'complete') setTimeout(startHeroVideo, 200);
+      else window.addEventListener('load', () => setTimeout(startHeroVideo, 200), { once: true });
 
       // Steps con 3D Tilt & Mouse Spotlight Rosso
       if (SITE_DATA.steps) {
