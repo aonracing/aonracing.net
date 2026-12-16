@@ -1,4 +1,135 @@
 {
+  "heroVideo": "assets/hero-bg.mp4",
+  "heroPoster": "/assets/1000331886.jpg",
+  "teamImage": "assets/team.webp",
+  "gallery": [
+    {
+      "image": "assets/pista-1.webp",
+      "caption": "Monoposto AON Racing in curva"
+    },
+    {
+      "image": "assets/box.webp",
+      "caption": "Monoposto nei box AON Racing"
+    },
+    {
+      "image": "assets/pista-2.webp",
+      "caption": "Passaggio veloce in rettilineo"
+    },
+    {
+      "image": "assets/briefing.webp",
+      "caption": "Preparazione pilota prima del turno"
+    },
+    {
+      "image": "assets/paddock.webp",
+      "caption": "Monoposto AON Racing nel paddock"
+    },
+    {
+      "image": "assets/tramonto.webp",
+      "caption": "Sessione in pista al tramonto"
+    }
+  ],
+  "circuits": [
+    {
+      "name": "Castelletto di Branduzzo (PV)",
+      "shortName": "Castelletto",
+      "region": "Lombardia",
+      "mapPreset": "castelletto",
+      "length": "1.900 m • 16 Curve",
+      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
+      "status": "Promo Natale 90€ / 180€",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito Tazio Nuvolari (PV)",
+      "shortName": "Tazio Nuvolari",
+      "region": "Lombardia",
+      "mapPreset": "nuvolari",
+      "length": "2.805 m • 11 Curve",
+      "nextDate": "Stagione 2027 — Date in definizione",
+      "status": "Disponibile",
+      "mapImage": ""
+    },
+    {
+      "name": "Autodromo di Varano de' Melegari (PR)",
+      "shortName": "Varano",
+      "region": "Emilia-Romagna",
+      "mapPreset": "varano",
+      "length": "2.350 m • 13 Curve",
+      "nextDate": "Stagione 2027 — Date in definizione",
+      "status": "Disponibile",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito di Pomposa (FE)",
+      "shortName": "Pomposa",
+      "region": "Emilia-Romagna",
+      "mapPreset": "pomposa",
+      "length": "1.200 m • 9 Curve",
+      "nextDate": "Stagione 2027 — Date in definizione",
+      "status": "Disponibile",
+      "mapImage": ""
+    },
+    {
+      "name": "Autodromo di Magione (PG)",
+      "shortName": "Magione",
+      "region": "Umbria",
+      "mapPreset": "magione",
+      "length": "2.507 m • 11 Curve",
+      "nextDate": "Stagione 2027 — Date in definizione",
+      "status": "Disponibile",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito di Rieti (RI)",
+      "shortName": "Rieti - La Mola",
+      "region": "Lazio",
+      "mapPreset": "rieti",
+      "length": "Tracciato Tecnico • Prova Libera",
+      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
+      "status": "Promo Natale 90€ / 180€",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito Val Vibrata (TE)",
+      "shortName": "Val Vibrata",
+      "region": "Abruzzo",
+      "mapPreset": "valvibrata",
+      "length": "1.280 m • 3 Settori Tecnici",
+      "nextDate": "Stagione 2027 — Date in definizione",
+      "status": "Disponibile",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito di Limatola — Volturno (CE)",
+      "shortName": "Volturno",
+      "region": "Campania",
+      "mapPreset": "volturno",
+      "length": "Tracciato Tecnico • Prova Libera",
+      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
+      "status": "Promo Natale 90€ / 180€",
+      "mapImage": ""
+    },
+    {
+      "name": "Circuito di Airola (BN)",
+      "shortName": "Airola",
+      "region": "Campania",
+      "mapPreset": "airola",
+      "length": "Tracciato Tecnico • Prova Libera",
+      "nextDate": "Stagione 2027 — Su prenotazione",
+      "status": "Su richiesta",
+      "mapImage": ""
+    },
+    {
+      "name": "Autodromo del Levante — Binetto (BA)",
+      "shortName": "Levante",
+      "region": "Puglia",
+      "mapPreset": "levante",
+      "length": "1.577 m • 9 Curve",
+      "nextDate": "Stagione 2027 — Su prenotazione",
+      "status": "Su richiesta",
+      "mapImage": ""
+    }
+  ],
   "whatsapp": "393772548557",
   "email": "info@aonracing.net",
   "instagram": "https://www.instagram.com/aonracingteam?lqvp=MWp3cWEwd3BjaGg3cQ==",
@@ -9,8 +140,27 @@
   "heroTitleLine1": "A NATALE REGALA",
   "heroTitleHighlight": "UN SOGNO",
   "heroSubtitle": "Vivi o regala l'emozione pura di guidare una vera monoposto Formula in pista, assistito dal team di AON Racing.",
-  "heroVideo": "assets/hero-bg.mp4",
-  "heroPoster": "assets/pista-1.webp",
+  "aboutTitle": "Non un semplice noleggio, ma una vera scuderia al tuo fianco",
+  "aboutText1": "AON RACING nasce dalla passione per le competizioni su pista e dal desiderio di far provare anche agli appassionati e agli amatori le sensazioni autentiche di una vera monoposto da corsa.",
+  "aboutText2": "Dal briefing iniziale fino all'uscita dai box, sarai seguito passo dopo passo dai nostri meccanici e istruttori: nessuna esperienza pregressa richiesta, solo la voglia di vivere un'esperienza indimenticabile in totale sicurezza.",
+  "carSpecs": [
+    {
+      "label": "Monoposto",
+      "value": "Formula Predator PC015H a ruote scoperte"
+    },
+    {
+      "label": "Requisiti Pilota",
+      "value": "Verifica idoneità fisica (età, altezza e peso) in prenotazione"
+    },
+    {
+      "label": "Ingressi Pista",
+      "value": "Interamente inclusi in ogni turno o pacchetto"
+    },
+    {
+      "label": "Prenotazione",
+      "value": "Versamento acconto alla conferma e saldo in pista"
+    }
+  ],
   "steps": [
     {
       "num": "01",
@@ -31,108 +181,6 @@
       "num": "04",
       "title": "Scendi in Pista",
       "desc": "Segui il briefing tecnico ai box con il team AON Racing e lanciati tra i cordoli al volante della monoposto."
-    }
-  ],
-  "circuits": [
-    {
-      "name": "Castelletto di Branduzzo (PV)",
-      "region": "Lombardia",
-      "mapPreset": "castelletto",
-      "mapImage": "",
-      "length": "1.900 m • 16 Curve",
-      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
-      "status": "Promo Natale 90€ / 180€",
-      "shortName": "Castelletto"
-    },
-    {
-      "name": "Circuito Tazio Nuvolari (PV)",
-      "region": "Lombardia",
-      "mapPreset": "nuvolari",
-      "mapImage": "",
-      "length": "2.805 m • 11 Curve",
-      "nextDate": "Stagione 2027 — Date in definizione",
-      "status": "Disponibile",
-      "shortName": "Tazio Nuvolari"
-    },
-    {
-      "name": "Autodromo di Varano de' Melegari (PR)",
-      "region": "Emilia-Romagna",
-      "mapPreset": "varano",
-      "mapImage": "",
-      "length": "2.350 m • 13 Curve",
-      "nextDate": "Stagione 2027 — Date in definizione",
-      "status": "Disponibile",
-      "shortName": "Varano"
-    },
-    {
-      "name": "Circuito di Pomposa (FE)",
-      "region": "Emilia-Romagna",
-      "mapPreset": "pomposa",
-      "mapImage": "",
-      "length": "1.200 m • 9 Curve",
-      "nextDate": "Stagione 2027 — Date in definizione",
-      "status": "Disponibile",
-      "shortName": "Pomposa"
-    },
-    {
-      "name": "Autodromo di Magione (PG)",
-      "region": "Umbria",
-      "mapPreset": "magione",
-      "mapImage": "",
-      "length": "2.507 m • 11 Curve",
-      "nextDate": "Stagione 2027 — Date in definizione",
-      "status": "Disponibile",
-      "shortName": "Magione"
-    },
-    {
-      "name": "Circuito di Rieti (RI)",
-      "region": "Lazio",
-      "mapPreset": "rieti",
-      "mapImage": "",
-      "length": "Tracciato Tecnico • Prova Libera",
-      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
-      "status": "Promo Natale 90€ / 180€",
-      "shortName": "Rieti - La Mola"
-    },
-    {
-      "name": "Circuito Val Vibrata (TE)",
-      "region": "Abruzzo",
-      "mapPreset": "valvibrata",
-      "mapImage": "",
-      "length": "1.280 m • 3 Settori Tecnici",
-      "nextDate": "Stagione 2027 — Date in definizione",
-      "status": "Disponibile",
-      "shortName": "Val Vibrata"
-    },
-    {
-      "name": "Circuito di Limatola — Volturno (CE)",
-      "region": "Campania",
-      "mapPreset": "volturno",
-      "mapImage": "",
-      "length": "Tracciato Tecnico • Prova Libera",
-      "nextDate": "Promo Natale Attiva — Convocazione anticipata",
-      "status": "Promo Natale 90€ / 180€",
-      "shortName": "Volturno"
-    },
-    {
-      "name": "Circuito di Airola (BN)",
-      "region": "Campania",
-      "mapPreset": "airola",
-      "mapImage": "",
-      "length": "Tracciato Tecnico • Prova Libera",
-      "nextDate": "Stagione 2027 — Su prenotazione",
-      "status": "Su richiesta",
-      "shortName": "Airola"
-    },
-    {
-      "name": "Autodromo del Levante — Binetto (BA)",
-      "region": "Puglia",
-      "mapPreset": "levante",
-      "mapImage": "",
-      "length": "1.577 m • 9 Curve",
-      "nextDate": "Stagione 2027 — Su prenotazione",
-      "status": "Su richiesta",
-      "shortName": "Levante"
     }
   ],
   "packages": [
@@ -167,93 +215,6 @@
       ],
       "expiresAt": "2026-12-31T23:59:59",
       "promoLabel": "Scadenza Promo Feste & Fine Anno"
-    }
-  ],
-  "aboutTitle": "Non un semplice noleggio, ma una vera scuderia al tuo fianco",
-  "aboutText1": "AON RACING nasce dalla passione per le competizioni su pista e dal desiderio di far provare anche agli appassionati e agli amatori le sensazioni autentiche di una vera monoposto da corsa.",
-  "aboutText2": "Dal briefing iniziale fino all'uscita dai box, sarai seguito passo dopo passo dai nostri meccanici e istruttori: nessuna esperienza pregressa richiesta, solo la voglia di vivere un'esperienza indimenticabile in totale sicurezza.",
-  "teamImage": "assets/team.webp",
-  "carSpecs": [
-    {
-      "label": "Monoposto",
-      "value": "Formula Predator PC015H a ruote scoperte"
-    },
-    {
-      "label": "Requisiti Pilota",
-      "value": "Verifica idoneità fisica (età, altezza e peso) in prenotazione"
-    },
-    {
-      "label": "Ingressi Pista",
-      "value": "Interamente inclusi in ogni turno o pacchetto"
-    },
-    {
-      "label": "Prenotazione",
-      "value": "Versamento acconto alla conferma e saldo in pista"
-    }
-  ],
-  "reviews": [
-    {
-      "author": "Marco R.",
-      "package": "Esperienza in Pista",
-      "text": "Regalo di compleanno pazzesco. Non avevo mai guidato una monoposto ma Aldo e i ragazzi ai box mi hanno messo subito a mio agio. Sensazioni imparagonabili a qualsiasi auto stradale!"
-    },
-    {
-      "author": "Lorenzo V.",
-      "package": "Esperienza in Pista",
-      "text": "Organizzazione da vero team da corsa. L'analisi della telemetria tra il primo e il secondo turno mi ha fatto togliere secondi preziosi e godermi ogni staccata."
-    },
-    {
-      "author": "Chiara M.",
-      "package": "Esperienza in Pista",
-      "text": "L'ho regalato al mio compagno per Natale: già solo aprire la busta con il voucher personalizzato è stato un successo, e in pista si è divertito come un bambino."
-    }
-  ],
-  "gallery": [
-    {
-      "image": "assets/pista-1.webp",
-      "caption": "Monoposto AON Racing in curva"
-    },
-    {
-      "image": "assets/box.webp",
-      "caption": "Monoposto nei box AON Racing"
-    },
-    {
-      "image": "assets/pista-2.webp",
-      "caption": "Passaggio veloce in rettilineo"
-    },
-    {
-      "image": "assets/briefing.webp",
-      "caption": "Preparazione pilota prima del turno"
-    },
-    {
-      "image": "assets/paddock.webp",
-      "caption": "Monoposto AON Racing nel paddock"
-    },
-    {
-      "image": "assets/tramonto.webp",
-      "caption": "Sessione in pista al tramonto"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "Serve esperienza in pista o una licenza da pilota?",
-      "a": "Assolutamente no. Prima di salire in abitacolo effettui un briefing completo con i nostri istruttori su traiettorie, punti di frenata, utilizzo del cambio e bandiere di segnalazione."
-    },
-    {
-      "q": "Devo portare casco o abbigliamento tecnico?",
-      "a": "No, tutta l'attrezzatura necessaria viene fornita direttamente dal team AON RACING ai box. Ti consigliamo solo di indossare abiti comodi sotto la tuta."
-    },
-    {
-      "q": "Perché chiedete età, altezza e peso prima della prenotazione?",
-      "a": "Essendo una vera monoposto Formula con abitacolo avvolgente, verifichiamo in anticipo età, altezza e peso del pilota per garantire comfort, corretta posizione di guida e massima sicurezza."
-    },
-    {
-      "q": "Cosa succede in caso di pioggia o maltempo?",
-      "a": "La sicurezza viene prima di tutto: se le condizioni meteo non consentono di girare in sicurezza, la sessione viene riprogrammata gratuitamente in una nuova data a scelta senza alcuna perdita dei giri acquistati."
-    },
-    {
-      "q": "Posso portare amici o familiari a guardare dai box?",
-      "a": "Certamente! Gli accompagnatori possono accedere all'area paddock del circuito per scattare foto, girare video e vivere l'atmosfera del box insieme a te."
     }
   ],
   "turnPriceList": [
@@ -546,8 +507,47 @@
       ]
     }
   ],
+  "reviews": [
+    {
+      "author": "Marco R.",
+      "package": "Esperienza in Pista",
+      "text": "Regalo di compleanno pazzesco. Non avevo mai guidato una monoposto ma Aldo e i ragazzi ai box mi hanno messo subito a mio agio. Sensazioni imparagonabili a qualsiasi auto stradale!"
+    },
+    {
+      "author": "Lorenzo V.",
+      "package": "Esperienza in Pista",
+      "text": "Organizzazione da vero team da corsa. L'analisi della telemetria tra il primo e il secondo turno mi ha fatto togliere secondi preziosi e godermi ogni staccata."
+    },
+    {
+      "author": "Chiara M.",
+      "package": "Esperienza in Pista",
+      "text": "L'ho regalato al mio compagno per Natale: già solo aprire la busta con il voucher personalizzato è stato un successo, e in pista si è divertito come un bambino."
+    }
+  ],
   "championshipBadge": "Competizioni Nazionali • Formula Predator",
   "championshipTitle": "Partecipa al Campionato Predators con AON Racing",
   "championshipText": "Hai bisogno di più di una semplice prova? Vuoi partecipare a competizioni nazionali? Partecipa al Campionato Predators con AON Racing! Per prenotare un test o per le info contattaci.",
-  "championshipImage": "archivio_extra/extra-1.webp"
+  "championshipImage": "archivio_extra/extra-1.webp",
+  "faqs": [
+    {
+      "q": "Serve esperienza in pista o una licenza da pilota?",
+      "a": "Assolutamente no. Prima di salire in abitacolo effettui un briefing completo con i nostri istruttori su traiettorie, punti di frenata, utilizzo del cambio e bandiere di segnalazione."
+    },
+    {
+      "q": "Devo portare casco o abbigliamento tecnico?",
+      "a": "No, tutta l'attrezzatura necessaria viene fornita direttamente dal team AON RACING ai box. Ti consigliamo solo di indossare abiti comodi sotto la tuta."
+    },
+    {
+      "q": "Perché chiedete età, altezza e peso prima della prenotazione?",
+      "a": "Essendo una vera monoposto Formula con abitacolo avvolgente, verifichiamo in anticipo età, altezza e peso del pilota per garantire comfort, corretta posizione di guida e massima sicurezza."
+    },
+    {
+      "q": "Cosa succede in caso di pioggia o maltempo?",
+      "a": "La sicurezza viene prima di tutto: se le condizioni meteo non consentono di girare in sicurezza, la sessione viene riprogrammata gratuitamente in una nuova data a scelta senza alcuna perdita dei giri acquistati."
+    },
+    {
+      "q": "Posso portare amici o familiari a guardare dai box?",
+      "a": "Certamente! Gli accompagnatori possono accedere all'area paddock del circuito per scattare foto, girare video e vivere l'atmosfera del box insieme a te."
+    }
+  ]
 }
