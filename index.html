@@ -132,6 +132,8 @@
       transform: translateX(-160%) skewX(-20deg);
       pointer-events: none;
     }
+    /* sul telefono i campi del modulo a 16px: sotto questa misura iPhone ingrandisce la pagina quando ci tocchi dentro */
+    @media (max-width: 767px) { input, select, textarea { font-size: 16px !important; } }
     /* il riflesso passa una volta quando ci vai sopra, non in continuazione */
     .btn-shimmer:hover::after { animation: btnShimmer .9s cubic-bezier(.22,1,.36,1) 1; }
     @media (prefers-reduced-motion: reduce) { .btn-shimmer:hover::after { animation: none; } }
@@ -944,7 +946,7 @@
     <button onclick="closeLightbox()" class="absolute top-5 right-6 text-zinc-400 hover:text-white text-4xl leading-none">&times;</button>
     <button onclick="prevPhoto(event)" class="absolute left-4 sm:left-8 text-white/80 hover:text-white bg-zinc-900/80 border border-zinc-700 w-11 h-11 rounded-full text-xl">&#10094;</button>
     <div class="max-w-5xl w-full text-center">
-      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-zinc-800 shadow-2xl object-contain" />
+      <img id="lightbox-img" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-zinc-800 shadow-2xl object-contain" />
       <p id="lightbox-caption" class="mt-4 text-sm text-zinc-300 font-medium"></p>
     </div>
     <button onclick="nextPhoto(event)" class="absolute right-4 sm:right-8 text-white/80 hover:text-white bg-zinc-900/80 border border-zinc-700 w-11 h-11 rounded-full text-xl">&#10095;</button>
