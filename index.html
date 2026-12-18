@@ -60,7 +60,6 @@
       height: 100%;
       width: 0%;
       background: #00a859;
-      box-shadow: 0 0 10px #00a859;
       transition: width 0.08s ease-out, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -126,9 +125,15 @@
       position: absolute;
       top: 0; left: 0; width: 60%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-      animation: btnShimmer 4.2s infinite ease-in-out;
+      transform: translateX(-160%) skewX(-20deg);
       pointer-events: none;
     }
+    /* il riflesso passa una volta quando ci vai sopra, non in continuazione */
+    .btn-shimmer:hover::after { animation: btnShimmer .9s cubic-bezier(.22,1,.36,1) 1; }
+    @media (prefers-reduced-motion: reduce) { .btn-shimmer:hover::after { animation: none; } }
+    /* contrasto: rosso e grigio dei testi piccoli più chiari sul fondo scuro (i fondi rossi restano #e10600) */
+    .text-brand-red { color: #ff3b30; }
+    .text-zinc-500 { color: #8e8e98; }
 
     /* 4. Transizione Pista & Neon Glow */
     #active-track-svg-wrap {
@@ -314,13 +319,13 @@
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
       <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-700/80 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-brand-green mb-6">
-        <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-brand-green"></span>
         <span id="hero-badge">Speciale Natale 2026 • Buoni Regalo Pista</span>
       </div>
 
       <h1 class="font-racing italic font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-white leading-[1.05]">
         <span id="hero-title-1">A NATALE REGALA</span><br />
-        <span id="hero-title-2" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-red-500 to-brand-green">
+        <span id="hero-title-2" class="text-brand-red">
           UN SOGNO
         </span>
       </h1>
@@ -359,7 +364,6 @@
   <section id="come-funziona" class="py-20 bg-zinc-950 border-t border-zinc-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-brand-green font-racing italic font-extrabold uppercase tracking-widest text-sm">Semplice & Veloce</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-4xl uppercase text-white">Come Funziona il Buono Regalo</h2>
         <div class="logo-stripe w-24 mx-auto mt-3"></div>
       </div>
@@ -372,7 +376,6 @@
   <section id="pacchetti" class="py-24 bg-brand-dark border-t border-zinc-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
-        <span class="text-brand-red font-racing italic font-extrabold uppercase tracking-widest text-sm">Edizione Limitata Natale</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-5xl uppercase text-white">
           Pacchetti Regalo in Pista
         </h2>
@@ -386,7 +389,7 @@
       <div id="promo-countdown-banner" class="hidden mt-10 max-w-2xl mx-auto bg-zinc-900/90 border border-brand-red/50 rounded-2xl px-5 py-4 shadow-xl shadow-red-950/20">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 text-center sm:text-left">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-red"></span>
             <div>
               <div id="promo-banner-label" class="font-racing italic font-extrabold uppercase text-xs tracking-widest text-brand-red">Scadenza Promo</div>
               <div class="text-xs text-zinc-400">Offerta a tempo limitato — blocco prezzo garantito</div>
@@ -449,7 +452,6 @@
   <section id="circuiti" class="py-24 bg-zinc-950 border-t border-zinc-900 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
-        <span class="text-brand-green font-racing italic font-extrabold uppercase tracking-widest text-sm">10 Circuiti • 1 Passione</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-5xl uppercase text-white">Le Nostre Piste in Italia</h2>
         <div class="logo-stripe w-28 mx-auto mt-3"></div>
         <p class="mt-4 text-sm sm:text-base text-zinc-400">
@@ -464,7 +466,7 @@
         <div class="lg:col-span-6 bg-brand-card border border-zinc-800 rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden shadow-2xl">
           <div class="flex items-center justify-between border-b border-zinc-800/80 pb-4">
             <div>
-              <span class="text-[10px] font-racing italic font-extrabold uppercase tracking-widest text-brand-red">AON Racing Network</span>
+              <span class="text-[11px] font-racing italic font-extrabold uppercase tracking-widest text-brand-red">AON Racing Network</span>
               <h3 class="font-racing italic font-black text-lg uppercase text-white">Mappa Nazionale Circuiti</h3>
             </div>
             <span class="text-[11px] font-semibold text-zinc-400 bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full">10 Piste</span>
@@ -518,7 +520,7 @@
             <!-- Barra Navigazione Rapida -->
             <div class="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-green"></span>
                 <span id="active-track-counter" class="font-racing italic font-bold text-xs uppercase tracking-widest text-zinc-400">Circuito 01 / 10</span>
               </div>
               <div class="flex items-center gap-2">
@@ -540,8 +542,8 @@
             <div id="active-track-screen" class="mt-6 relative w-full h-64 sm:h-72 bg-[#0b0e12] rounded-2xl border border-zinc-800/90 flex items-center justify-center p-6 overflow-hidden">
               <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px); background-size: 24px 24px;"></div>
               <div id="active-track-svg-wrap" class="relative z-10 w-full h-full flex items-center justify-center"></div>
-              <span class="absolute top-3 left-3.5 text-[10px] font-mono uppercase tracking-widest text-zinc-500">SECTOR TELEMETRY // AON-PC015H</span>
-              <span class="absolute bottom-3 right-3.5 text-[10px] font-racing italic uppercase tracking-widest text-brand-green">● GPS TRACKING</span>
+              <span class="absolute top-3 left-3.5 text-[11px] font-mono uppercase tracking-widest text-zinc-500">SECTOR TELEMETRY // AON-PC015H</span>
+              <span class="absolute bottom-3 right-3.5 text-[11px] font-racing italic uppercase tracking-widest text-brand-green">● GPS TRACKING</span>
             </div>
 
             <!-- Dati Tecnici Pista -->
@@ -550,7 +552,7 @@
                 <div class="card-spotlight"></div>
                 <div class="card-top-glow"></div>
                 <div class="relative z-10">
-                  <div class="text-[10px] uppercase tracking-wider text-zinc-400">Configurazione Tracciato</div>
+                  <div class="text-[11px] uppercase tracking-wider text-zinc-400">Configurazione Tracciato</div>
                   <div id="active-track-length" class="font-racing italic font-bold text-sm sm:text-base text-white mt-1">1.900 m • 16 Curve</div>
                 </div>
               </div>
@@ -558,7 +560,7 @@
                 <div class="card-spotlight"></div>
                 <div class="card-top-glow"></div>
                 <div class="relative z-10">
-                  <div class="text-[10px] uppercase tracking-wider text-zinc-400">Calendario & Convocazioni</div>
+                  <div class="text-[11px] uppercase tracking-wider text-zinc-400">Calendario & Convocazioni</div>
                   <div id="active-track-date" class="font-semibold text-xs sm:text-sm text-zinc-200 mt-1">Stagione 2027 — Date in definizione</div>
                 </div>
               </div>
@@ -588,7 +590,6 @@
         </div>
 
         <div>
-          <span class="text-brand-green font-racing italic font-extrabold uppercase tracking-widest text-sm">Passione Motorsport</span>
           <h2 id="about-title" class="mt-2 font-racing italic font-black text-3xl sm:text-4xl uppercase text-white leading-tight">
             Non un semplice noleggio, ma una vera scuderia al tuo fianco
           </h2>
@@ -603,7 +604,7 @@
               <div class="card-spotlight"></div>
               <div class="card-top-glow"></div>
               <div class="relative z-10">
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400">Potenza</div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400">Potenza</div>
                 <div class="font-racing italic font-black text-lg sm:text-xl text-white mt-0.5"><span data-counter="140">140</span> CV</div>
               </div>
             </div>
@@ -611,7 +612,7 @@
               <div class="card-spotlight"></div>
               <div class="card-top-glow"></div>
               <div class="relative z-10">
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400">Peso a Secco</div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400">Peso a Secco</div>
                 <div class="font-racing italic font-black text-lg sm:text-xl text-brand-green mt-0.5"><span data-counter="390">390</span> KG</div>
               </div>
             </div>
@@ -619,7 +620,7 @@
               <div class="card-spotlight"></div>
               <div class="card-top-glow"></div>
               <div class="relative z-10">
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400">0-100 km/h</div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400">0-100 km/h</div>
                 <div class="font-racing italic font-black text-lg sm:text-xl text-brand-red mt-0.5"><span data-counter="3.4" data-decimals="1">3.4</span> S</div>
               </div>
             </div>
@@ -641,7 +642,6 @@
   <section id="recensioni" class="py-20 bg-zinc-950 border-t border-zinc-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-brand-red font-racing italic font-extrabold uppercase tracking-widest text-sm">Dicono di Noi</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-4xl uppercase text-white">Chi è Già Sceso in Pista</h2>
         <div class="logo-stripe w-24 mx-auto mt-3"></div>
       </div>
@@ -654,7 +654,6 @@
   <section id="galleria" class="py-24 bg-brand-dark border-t border-zinc-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-brand-red font-racing italic font-extrabold uppercase tracking-widest text-sm">Scatti dal Circuito</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-4xl uppercase text-white">AON RACING in Azione</h2>
         <div class="logo-stripe w-24 mx-auto mt-3"></div>
         <p class="mt-3 text-xs text-zinc-400 uppercase tracking-wider">Clicca su una foto per ingrandirla a schermo intero</p>
@@ -683,7 +682,7 @@
             </p>
 
             <div class="mt-7 flex flex-col sm:flex-row gap-3">
-              <a id="champ-wa-btn" href="#" target="_blank" rel="noopener" class="bg-brand-green hover:bg-emerald-600 text-white font-racing italic font-extrabold uppercase text-xs sm:text-sm px-7 py-4 rounded-xl text-center transition shadow-lg shadow-emerald-950/50">
+              <a id="champ-wa-btn" href="#" target="_blank" rel="noopener" class="bg-emerald-700 hover:bg-emerald-800 text-white font-racing italic font-extrabold uppercase text-xs sm:text-sm px-7 py-4 rounded-xl text-center transition shadow-lg shadow-emerald-950/50">
                 Contattaci su WhatsApp
               </a>
               <a id="champ-mail-btn" href="mailto:info@aonracing.net" class="bg-brand-red hover:bg-red-700 text-white font-racing italic font-extrabold uppercase text-xs sm:text-sm px-7 py-4 rounded-xl text-center transition shadow-lg shadow-red-950/50">
@@ -707,7 +706,6 @@
   <section id="faq" class="py-24 bg-brand-dark border-t border-zinc-900">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center">
-        <span class="text-brand-green font-racing italic font-extrabold uppercase tracking-widest text-sm">Tutto quello che c'è da sapere</span>
         <h2 class="mt-2 font-racing italic font-black text-3xl sm:text-4xl uppercase text-white">Domande Frequenti</h2>
         <div class="logo-stripe w-24 mx-auto mt-3"></div>
       </div>
@@ -731,7 +729,7 @@
       </p>
 
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a id="footer-wa-btn" href="#" target="_blank" rel="noopener" class="w-full sm:w-auto bg-brand-green hover:bg-emerald-600 text-white font-racing italic font-extrabold uppercase px-8 py-4 rounded transition shadow-lg shadow-emerald-950/50">
+        <a id="footer-wa-btn" href="#" target="_blank" rel="noopener" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-racing italic font-extrabold uppercase px-8 py-4 rounded transition shadow-lg shadow-emerald-950/50">
           Scrivici su WhatsApp
         </a>
         <a id="footer-mail-btn" href="mailto:info@aonracing.net" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-8 py-4 rounded transition">
@@ -769,7 +767,7 @@
   </footer>
 
   <!-- PULSANTE WHATSAPP FLOTTANTE -->
-  <a id="floating-wa-btn" href="#" target="_blank" rel="noopener" aria-label="Contattaci su WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-brand-green hover:bg-emerald-600 text-white font-racing italic font-extrabold uppercase text-xs px-4 py-3.5 rounded-full shadow-2xl shadow-black/80 transition hover:scale-105">
+  <a id="floating-wa-btn" href="#" target="_blank" rel="noopener" aria-label="Contattaci su WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-racing italic font-extrabold uppercase text-xs px-4 py-3.5 rounded-full shadow-2xl shadow-black/80 transition hover:scale-105">
     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="hidden sm:inline">Info WhatsApp</span>
   </a>
@@ -820,7 +818,7 @@
 
       <div class="pr-8">
         <div class="flex items-center gap-2 mb-2">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-red"></span>
           <span class="text-brand-red font-racing italic font-bold uppercase text-xs tracking-widest">Informativa Cookie & Privacy</span>
         </div>
         <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
@@ -865,7 +863,7 @@
               <h4 class="text-xs sm:text-sm font-racing italic font-bold uppercase text-white">Tecnici & Necessari</h4>
               <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Indispensabili per il funzionamento sicuro del sito. Include Cloudflare Web Analytics (anonimo, senza cookie).</p>
             </div>
-            <span class="text-[10px] font-racing italic font-bold uppercase bg-zinc-800 text-zinc-400 px-2.5 py-1 rounded-md border border-zinc-700 shrink-0">Sempre Attivi</span>
+            <span class="text-[11px] font-racing italic font-bold uppercase bg-zinc-800 text-zinc-400 px-2.5 py-1 rounded-md border border-zinc-700 shrink-0">Sempre Attivi</span>
           </div>
         </div>
 
@@ -953,7 +951,7 @@
       <p id="modal-pkg-price" class="text-brand-red font-racing italic font-black text-xl mt-0.5">199€</p>
 
       <!-- AVVISO ERRORE VALIDAZIONE PERSONALIZZATO -->
-      <div id="booking-form-error" class="hidden mt-3 p-3.5 rounded-xl bg-red-950/90 border border-brand-red/80 text-red-200 text-xs flex items-start gap-2.5 shadow-lg shadow-red-950/40">
+      <div id="booking-form-error" class="hidden mt-3 p-3.5 rounded-xl bg-red-950/90 border border-brand-red/80 text-red-200 text-xs flex items-start gap-2.5 shadow-lg shadow-black/40">
         <span class="text-base leading-none text-brand-red">⚠️</span>
         <span id="booking-form-error-msg" class="leading-relaxed">Per favore compila tutti i campi obbligatori contrassegnati con l'asterisco (*).</span>
       </div>
@@ -1013,22 +1011,22 @@
             <div class="font-racing italic font-black text-base text-white leading-none">AON RACING</div>
             <div class="logo-stripe w-16 mt-1"></div>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-widest bg-brand-red text-white px-2 py-0.5 rounded">BUONO REGALO NATALE</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest bg-brand-red text-white px-2 py-0.5 rounded">BUONO REGALO NATALE</span>
         </div>
         <div class="mt-3">
-          <div class="text-[10px] text-zinc-400 uppercase">Valido per:</div>
+          <div class="text-[11px] text-zinc-400 uppercase">Valido per:</div>
           <div id="preview-recipient" class="font-racing italic font-black text-lg text-white">IL FUTURO PILOTA</div>
           <div id="preview-pkg" class="text-xs font-semibold text-brand-green mt-1">Pacchetto Bronze</div>
           <p id="preview-note" class="text-[11px] text-zinc-400 italic mt-1.5">"Buon Natale! Preparati a scendere in pista!"</p>
         </div>
-        <div class="mt-3 pt-2 border-t border-zinc-800/80 flex justify-between text-[10px] text-zinc-500">
+        <div class="mt-3 pt-2 border-t border-zinc-800/80 flex justify-between text-[11px] text-zinc-500">
           <span>Validità: 12 mesi • Data libera</span>
           <span>aonracing.net</span>
         </div>
       </div>
 
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button onclick="sendBooking('whatsapp')" class="bg-brand-green hover:bg-emerald-600 text-white font-racing italic font-extrabold uppercase py-3 px-4 rounded-lg text-xs transition">
+        <button onclick="sendBooking('whatsapp')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-racing italic font-extrabold uppercase py-3 px-4 rounded-lg text-xs transition">
           Invia su WhatsApp
         </button>
         <button onclick="sendBooking('email')" class="bg-brand-red hover:bg-red-700 text-white font-racing italic font-extrabold uppercase py-3 px-4 rounded-lg text-xs transition">
@@ -1522,7 +1520,7 @@
             <div class="relative z-10">
               <div class="text-xs font-racing italic font-extrabold uppercase tracking-wider text-zinc-300">${t.turns}</div>
               <div class="font-racing italic font-black text-2xl sm:text-3xl text-white mt-2">${t.price}</div>
-              <div class="text-[10px] text-zinc-500 mt-1">Ingresso incluso</div>
+              <div class="text-[11px] text-zinc-500 mt-1">Ingresso incluso</div>
             </div>
             <button type="button" onclick="openCustomTurnModal(${idx}, ${tIdx})" class="btn-shimmer relative z-10 mt-4 w-full bg-zinc-800 hover:bg-brand-red text-white font-racing italic font-bold uppercase text-[11px] py-2 px-2.5 rounded-lg transition">
               Prenota
@@ -1957,13 +1955,13 @@
             rpmBar.style.width = progress + '%';
             if (progress < 60) {
               rpmBar.style.backgroundColor = '#00a859';
-              rpmBar.style.boxShadow = '0 0 10px #00a859';
+              rpmBar.style.boxShadow = 'none';
             } else if (progress < 85) {
               rpmBar.style.backgroundColor = '#f59e0b';
-              rpmBar.style.boxShadow = '0 0 12px #f59e0b';
+              rpmBar.style.boxShadow = 'none';
             } else {
               rpmBar.style.backgroundColor = '#e10600';
-              rpmBar.style.boxShadow = '0 0 16px #e10600';
+              rpmBar.style.boxShadow = 'none';
             }
             ticking = false;
           });
