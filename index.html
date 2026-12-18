@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" as="image" href="assets/pista-1.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/tailwind.css?v=20261218b">
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261218c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
@@ -128,7 +128,6 @@
       transform: translateX(-160%) skewX(-20deg);
       pointer-events: none;
     }
-    .promo-ambient { filter: blur(48px) saturate(1.4) brightness(.6); transform: scale(1.25); }
     /* il riflesso passa una volta quando ci vai sopra, non in continuazione */
     .btn-shimmer:hover::after { animation: btnShimmer .9s cubic-bezier(.22,1,.36,1) 1; }
     @media (prefers-reduced-motion: reduce) { .btn-shimmer:hover::after { animation: none; } }
@@ -402,6 +401,22 @@
       <!-- PROMO_TIMER_END -->
       <div id="packages-grid" class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"></div>
 
+      <!-- VIDEO IN EVIDENZA tra i pacchetti (dal pannello: Foto, video e piste → Video in evidenza) -->
+      <div id="promo-slot" class="hidden self-center justify-self-center w-full flex justify-center">
+        <div class="relative h-[min(72vh,680px)] max-w-full aspect-[9/16] rounded-[24px] overflow-hidden bg-black ring-1 ring-white/10 shadow-2xl shadow-black">
+          <video id="promo-video" class="w-full h-full object-cover cursor-pointer" playsinline muted loop preload="none" aria-label="Video promozionale AON Racing"></video>
+          <div class="absolute inset-x-0 bottom-0 h-1 bg-white/15" aria-hidden="true"><div id="promo-progress" class="h-full w-0 bg-brand-red"></div></div>
+          <button id="promo-sound" type="button" class="absolute bottom-5 right-4 flex items-center gap-2 rounded-full bg-black/60 backdrop-blur px-4 py-2.5 text-white text-xs font-racing italic font-extrabold uppercase tracking-wide ring-1 ring-white/20 hover:bg-black/80 transition" aria-pressed="false">
+            <svg id="promo-sound-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg id="promo-sound-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <span id="promo-sound-label">Attiva audio</span>
+          </button>
+          <button id="promo-play" type="button" class="hidden absolute inset-0 m-auto w-20 h-20 rounded-full bg-black/55 backdrop-blur ring-1 ring-white/25 flex items-center justify-center text-white" aria-label="Riproduci il video">
+            <svg class="w-8 h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
       <!-- LISTINO UFFICIALE TURNI COMPLETI (TUTTE LE PISTE) -->
       <div id="listino-turni" class="mt-20 bg-brand-card border border-zinc-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-zinc-800 pb-6">
@@ -435,28 +450,6 @@
           <div id="turn-tiers-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- VIDEO IN EVIDENZA (dal pannello: Foto, video e piste → Video in evidenza) -->
-  <section id="video" class="hidden relative overflow-hidden bg-black border-t border-zinc-900 py-14 sm:py-20" aria-label="Video AON Racing">
-    <!-- sfondo: i colori del video stesso, sfocati, così il formato verticale riempie la sezione -->
-    <canvas id="promo-ambient" width="36" height="64" aria-hidden="true" class="promo-ambient absolute inset-0 w-full h-full"></canvas>
-    <div class="absolute inset-0 bg-gradient-to-b from-black via-black/20 to-black" aria-hidden="true"></div>
-    <div class="relative flex flex-col items-center px-4">
-      <div class="promo-frame relative h-[min(78vh,760px)] max-w-full aspect-[9/16] rounded-[28px] overflow-hidden bg-zinc-950 ring-1 ring-white/10 shadow-2xl shadow-black">
-        <video id="promo-video" class="w-full h-full object-cover cursor-pointer" playsinline muted loop preload="none" aria-label="Video promozionale AON Racing"></video>
-        <div class="absolute inset-x-0 bottom-0 h-1 bg-white/15" aria-hidden="true"><div id="promo-progress" class="h-full w-0 bg-brand-red"></div></div>
-        <button id="promo-sound" type="button" class="absolute bottom-5 right-4 flex items-center gap-2 rounded-full bg-black/60 backdrop-blur px-4 py-2.5 text-white text-xs font-racing italic font-extrabold uppercase tracking-wide ring-1 ring-white/20 hover:bg-black/80 transition" aria-pressed="false">
-          <svg id="promo-sound-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-          <svg id="promo-sound-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-          <span id="promo-sound-label">Attiva audio</span>
-        </button>
-        <button id="promo-play" type="button" class="hidden absolute inset-0 m-auto w-20 h-20 rounded-full bg-black/55 backdrop-blur ring-1 ring-white/25 flex items-center justify-center text-white" aria-label="Riproduci il video">
-          <svg class="w-8 h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-        </button>
-      </div>
-      <a href="#pacchetti" class="mt-8 bg-brand-red hover:bg-red-700 text-white font-racing italic font-extrabold uppercase tracking-wide px-8 py-4 rounded text-sm sm:text-base transition shadow-lg shadow-black/50">Scegli il pacchetto Natale</a>
     </div>
   </section>
 
@@ -1086,25 +1079,22 @@
       if (document.readyState === 'complete') setTimeout(startHeroVideo, 200);
       else window.addEventListener('load', () => setTimeout(startHeroVideo, 200), { once: true });
 
-      // Video in evidenza: si vede solo se acceso dal pannello; parte senza audio quando arriva sullo schermo.
-      // Lo sfondo della sezione è il video stesso rimpicciolito su un canvas 36x64 e sfocato con il CSS.
+      // Video in evidenza: si vede solo se acceso dal pannello, in mezzo ai pacchetti; parte senza audio quando è sullo schermo
       const promo = SITE_DATA.promoVideo;
       if (promo && promo.show && promo.video) {
-        const box = document.getElementById('video'), pv = document.getElementById('promo-video');
-        const amb = document.getElementById('promo-ambient'), ctx = amb.getContext('2d');
+        const slot = document.getElementById('promo-slot'), pv = document.getElementById('promo-video');
         const soundBtn = document.getElementById('promo-sound'), playBtn = document.getElementById('promo-play');
         const bar = document.getElementById('promo-progress');
         pv.src = promo.video;
-        if (promo.poster) {
-          pv.poster = promo.poster;
-          const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, 36, 64); im.src = promo.poster;
-        }
-        box.classList.remove('hidden');
+        if (promo.poster) pv.poster = promo.poster;
+        slot.dataset.on = '1';
+        slot.classList.remove('hidden');
+        placePromoVideo();
         let raf = 0;
-        const paint = () => { ctx.drawImage(pv, 0, 0, 36, 64); bar.style.width = (pv.currentTime / (pv.duration || 1) * 100) + '%'; raf = pv.paused ? 0 : requestAnimationFrame(paint); };
-        pv.addEventListener('play', () => { playBtn.classList.add('hidden'); if (!raf) raf = requestAnimationFrame(paint); });
-        pv.addEventListener('pause', () => { cancelAnimationFrame(raf); raf = 0; playBtn.classList.remove('hidden'); playBtn.classList.add('flex'); });
-        const start = () => { if (pv.preload === 'none') { pv.preload = 'auto'; } pv.play().catch(() => { playBtn.classList.remove('hidden'); }); };
+        const tick = () => { bar.style.width = (pv.currentTime / (pv.duration || 1) * 100) + '%'; raf = pv.paused ? 0 : requestAnimationFrame(tick); };
+        pv.addEventListener('play', () => { playBtn.classList.add('hidden'); if (!raf) raf = requestAnimationFrame(tick); });
+        pv.addEventListener('pause', () => { cancelAnimationFrame(raf); raf = 0; playBtn.classList.remove('hidden'); });
+        const start = () => { if (pv.preload === 'none') pv.preload = 'auto'; pv.play().catch(() => playBtn.classList.remove('hidden')); };
         pv.addEventListener('click', () => pv.paused ? start() : pv.pause());
         playBtn.addEventListener('click', start);
         soundBtn.addEventListener('click', () => {
@@ -1116,7 +1106,7 @@
           document.getElementById('promo-sound-off').classList.toggle('hidden', !pv.muted);
         });
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-        if (calm || !('IntersectionObserver' in window)) { playBtn.classList.remove('hidden'); playBtn.classList.add('flex'); }
+        if (calm || !('IntersectionObserver' in window)) playBtn.classList.remove('hidden');
         else new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else if (!pv.paused) pv.pause(); }, { threshold: 0.5 }).observe(pv);
       }
 
@@ -1363,6 +1353,23 @@
         return { d: pad(d), h: pad(h), m: pad(m), s: pad(s) };
       }
 
+      // Con il video acceso: pacchetto | video | pacchetto su computer, uno sotto l'altro sul telefono
+      function placePromoVideo() {
+        const slot = document.getElementById('promo-slot'), grid = document.getElementById('packages-grid');
+        if (!slot || !slot.dataset.on || !grid) return;
+        const cards = [...grid.querySelectorAll('[data-pkg-id]')].filter(c => !c.classList.contains('hidden'));
+        if (!cards.length) { slot.classList.add('hidden'); return; }
+        slot.classList.remove('hidden');
+        if (cards.length === 2) {
+          if (cards[0].nextElementSibling !== slot) cards[0].after(slot);
+          slot.classList.remove('lg:col-span-full');
+          grid.className = 'mt-12 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-8 items-stretch max-w-6xl mx-auto';
+        } else {
+          if (slot.parentElement !== grid || grid.lastElementChild !== slot) grid.appendChild(slot);
+          slot.classList.add('lg:col-span-full');
+        }
+      }
+
       function renderPackagesWithTimer() {
         const grid = document.getElementById('packages-grid');
         const headerBlock = document.querySelector('#pacchetti .text-center.max-w-3xl');
@@ -1375,6 +1382,9 @@
           ? 'mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch'
           : 'mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto';
 
+        // il video non deve sparire quando i pacchetti si ridisegnano: lo tolgo dalla griglia e poi lo rimetto
+        const promoSlot = document.getElementById('promo-slot');
+        if (promoSlot && promoSlot.parentElement === grid) grid.after(promoSlot);
         grid.innerHTML = allPkgs.map(pkg => {
           const active = isPkgActive(pkg);
           const hasTimer = Boolean(pkg.expiresAt && !isNaN(Date.parse(pkg.expiresAt)));
@@ -1425,6 +1435,7 @@
             </button>
           </div>
         `}).join('');
+        placePromoVideo();
 
         if (typeof initAllSpotlightCards === 'function') initAllSpotlightCards();
 
