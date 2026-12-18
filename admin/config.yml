@@ -78,6 +78,7 @@ collections:
           - { label: "gallery", name: "gallery", widget: "hidden" }
           - { label: "faqs", name: "faqs", widget: "hidden" }
           - { label: "heroVideo", name: "heroVideo", widget: "hidden" }
+          - { label: "promoVideo", name: "promoVideo", widget: "hidden" }
           - { label: "heroPoster", name: "heroPoster", widget: "hidden" }
           - { label: "teamImage", name: "teamImage", widget: "hidden" }
 
@@ -128,6 +129,7 @@ collections:
           - { label: "gallery", name: "gallery", widget: "hidden" }
           - { label: "faqs", name: "faqs", widget: "hidden" }
           - { label: "heroVideo", name: "heroVideo", widget: "hidden" }
+          - { label: "promoVideo", name: "promoVideo", widget: "hidden" }
           - { label: "heroPoster", name: "heroPoster", widget: "hidden" }
           - { label: "teamImage", name: "teamImage", widget: "hidden" }
 
@@ -178,6 +180,7 @@ collections:
           - { label: "turnPriceList", name: "turnPriceList", widget: "hidden" }
           - { label: "gallery", name: "gallery", widget: "hidden" }
           - { label: "heroVideo", name: "heroVideo", widget: "hidden" }
+          - { label: "promoVideo", name: "promoVideo", widget: "hidden" }
           - { label: "heroPoster", name: "heroPoster", widget: "hidden" }
           - { label: "teamImage", name: "teamImage", widget: "hidden" }
 
@@ -188,6 +191,14 @@ collections:
           preview: false
         fields:
           - { label: "Video Sfondo Principale (.mp4)", name: "heroVideo", widget: "file", choose_url: true }
+          - label: "Video in evidenza (sopra i circuiti)"
+            name: "promoVideo"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Mostra sul sito", name: "show", widget: "boolean", default: true }
+              - { label: "Video verticale (.mp4, meglio sotto i 10 MB)", name: "video", widget: "file", choose_url: true }
+              - { label: "Immagine prima che parta", name: "poster", widget: "image", required: false }
           - { label: "Foto Copertina Video", name: "heroPoster", widget: "image", choose_url: true }
           - { label: "Foto del Team", name: "teamImage", widget: "image", choose_url: true }
           - label: "Galleria Foto in Pista"

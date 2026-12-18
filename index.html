@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" as="image" href="assets/pista-1.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/tailwind.css?v=20261207">
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261218">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
@@ -430,6 +430,17 @@
 
           <div id="turn-tiers-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO IN EVIDENZA (dal pannello: Foto, video e piste → Video in evidenza) -->
+  <section id="video" class="hidden py-16 sm:py-20 bg-black border-t border-zinc-900" aria-label="Video AON Racing">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+      <div class="w-full max-w-[380px] aspect-[9/16] rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl shadow-black bg-zinc-950">
+        <video id="promo-video" class="w-full h-full object-cover" playsinline muted loop controls preload="none">
+          <source id="promo-video-src" type="video/mp4">
+        </video>
       </div>
     </div>
   </section>
@@ -1064,6 +1075,22 @@
       };
       if (document.readyState === 'complete') setTimeout(startHeroVideo, 200);
       else window.addEventListener('load', () => setTimeout(startHeroVideo, 200), { once: true });
+
+      // Video in evidenza: si vede solo se acceso dal pannello; parte senza audio quando arriva sullo schermo
+      const promo = SITE_DATA.promoVideo;
+      if (promo && promo.show && promo.video) {
+        const box = document.getElementById('video'), pv = document.getElementById('promo-video');
+        document.getElementById('promo-video-src').src = promo.video;
+        if (promo.poster) pv.poster = promo.poster;
+        box.classList.remove('hidden');
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+        if (!calm && 'IntersectionObserver' in window) {
+          new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { if (pv.preload === 'none') { pv.preload = 'auto'; pv.load(); } pv.play().catch(() => {}); }
+            else if (!pv.paused) pv.pause();
+          }, { threshold: 0.5 }).observe(pv);
+        }
+      }
 
       // Steps con 3D Tilt & Mouse Spotlight Rosso
       if (SITE_DATA.steps) {

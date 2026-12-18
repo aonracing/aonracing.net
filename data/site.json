@@ -549,5 +549,10 @@
       "q": "Posso portare amici o familiari a guardare dai box?",
       "a": "Certamente! Gli accompagnatori possono accedere all'area paddock del circuito per scattare foto, girare video e vivere l'atmosfera del box insieme a te."
     }
-  ]
+  ],
+  "promoVideo": {
+    "show": true,
+    "video": "assets/promo-natale.mp4",
+    "poster": "assets/promo-natale-poster.webp"
+  }
 }
